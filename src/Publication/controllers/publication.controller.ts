@@ -337,7 +337,7 @@ class PublicationController {
       const articles = await Article.find(query)
         .populate('author', 'name email affiliation')
         .populate('coAuthors', 'name email affiliation')
-        .populate('volume', 'volumeNumber year coverImage')
+        .populate('volume', 'volumeNumber year coverImage coverImageIssue2')
         .populate('issue', 'issueNumber')
         .sort({ publishDate: -1 })
         .limit(Number(limit))
@@ -364,7 +364,7 @@ class PublicationController {
       const article = await Article.findOne({ _id: id, isPublished: true })
         .populate('author', 'name email affiliation orcid')
         .populate('coAuthors', 'name email affiliation orcid')
-        .populate('volume', 'volumeNumber year coverImage')
+        .populate('volume', 'volumeNumber year coverImage coverImageIssue2')
         .populate('issue', 'issueNumber publishDate')
         .populate('manuscriptId', 'title');
 
@@ -406,7 +406,7 @@ class PublicationController {
     async (req: Request, res: Response): Promise<void> => {
       // Find the most recent issue with published articles
       const latestIssue = await Issue.findOne({ isActive: true })
-        .populate('volume', 'volumeNumber year coverImage')
+        .populate('volume', 'volumeNumber year coverImage coverImageIssue2')
         .sort({ publishDate: -1 });
 
       if (!latestIssue) {

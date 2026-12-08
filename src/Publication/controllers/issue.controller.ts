@@ -64,7 +64,7 @@ class IssueController {
       if (isActive !== undefined) query.isActive = isActive === 'true';
 
       const issues = await Issue.find(query)
-        .populate('volume', 'volumeNumber year coverImage')
+        .populate('volume', 'volumeNumber year coverImage coverImageIssue2')
         .sort({ publishDate: -1 })
         .limit(Number(limit))
         .skip((Number(page) - 1) * Number(limit));
@@ -89,7 +89,7 @@ class IssueController {
 
       const issue = await Issue.findById(id).populate(
         'volume',
-        'volumeNumber year coverImage'
+        'volumeNumber year coverImage coverImageIssue2'
       );
 
       if (!issue) {
